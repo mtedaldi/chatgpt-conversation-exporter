@@ -137,7 +137,8 @@ jobs:
               print('ERROR: No JSZip <script src> tag found in index.html', flush=True)
               raise SystemExit(1)
 
-          html = pattern.sub(f'<script>\n{jszip_js}\n</script>', html, count=1)
+          # Keep JavaScript escapes literal in the replacement string.
+          html = pattern.sub(lambda _: f'<script>\n{jszip_js}\n</script>', html, count=1)
           print(f'  ✓ JSZip inlined ({count} tag replaced)')
 
           html_path.write_text(html, encoding='utf-8')
